@@ -192,8 +192,8 @@
     /* ── SENTENCE ROWS ── */
     .sentence-row {
       display: grid;
-      grid-template-columns: 32px 1fr 1fr;
-      gap: 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 24px;
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
       transition: background 0.15s;
@@ -290,12 +290,11 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 600px) {
       .sentence-row {
-        grid-template-columns: 28px 1fr;
+        grid-template-columns: 1fr;
         grid-template-rows: auto auto;
       }
-      .sent-num { grid-row: 1; }
-      .sent-en { grid-column: 2; grid-row: 1; padding-right: 0; }
-      .sent-fr { grid-column: 2; grid-row: 2; padding-bottom: 4px; }
+      .sent-en { padding-right: 0; }
+      .sent-fr { padding-bottom: 4px; }
       .hero { padding: 36px 20px 32px; }
       main { padding: 32px 18px 60px; }
       .hero::before { height: 4px; }
