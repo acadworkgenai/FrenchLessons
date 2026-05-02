@@ -302,6 +302,37 @@
     }
 
     .hidden { display: none !important; }
+
+    /* ── SECTION-LEVEL DROPDOWN ── */
+    /* Category header becomes clickable */
+    .category-header {
+      cursor: pointer;
+      user-select: none;
+    }
+    .category-header:hover {
+      opacity: 0.85;
+    }
+    .category-header .chevron {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: transform 0.28s ease;
+    }
+    .category-header.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+    .category-body {
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.25s ease;
+      max-height: 9999px;
+      opacity: 1;
+    }
+    .category-body.collapsed {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    
   </style>
 </head>
 <body>
@@ -309,14 +340,12 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
-    <p class="hero-label">🇫🇷 French Practice — Vacation Edition</p>
-    <h1>100 Sentences for<br/><em>Everyday Life in France</em></h1>
-    <p>Simple, natural sentences for your visit to Rouen — at home, in the street, at cafés, and with friends.</p>
+    <p class="hero-label">🇫🇷 French Practice</p>
+    <h1>155 Sentences for<br/><em>Everyday Life in France</em></h1>
+    <p>Simple, natural sentences for everyday life in France — at home, in the street, at cafés, and with friends.</p>
     <div class="hero-meta">
-      <span><strong>100</strong> sentences</span>
-      <span><strong>9</strong> categories</span>
-      <span>Location — <strong>Rouen, France</strong></span>
-      <span>Host — <strong>Rizwan & Yann</strong></span>
+      <span><strong>155</strong> sentences</span>
+      <span><strong>10</strong> categories</span>
     </div>
   </div>
 </div>
@@ -327,9 +356,10 @@
   <div class="controls">
     <input class="search-box" type="text" placeholder="Search any sentence in English or French…" id="searchInput" oninput="filterAll()"/>
     <div class="filter-buttons" id="filterButtons">
-      <button class="filter-btn active" onclick="filterCategory('all', this)">All 100</button>
+      <button class="filter-btn active" onclick="filterCategory('all', this)">All 155</button>
       <button class="filter-btn" onclick="filterCategory('home', this)">🏠 Home</button>
       <button class="filter-btn" onclick="filterCategory('morning', this)">☀️ Morning</button>
+      <button class="filter-btn" onclick="filterCategory('lunch', this)">🍽️ Lunch</button>
       <button class="filter-btn" onclick="filterCategory('moving', this)">🚶 Moving</button>
       <button class="filter-btn" onclick="filterCategory('market', this)">🛍️ Market</button>
       <button class="filter-btn" onclick="filterCategory('cafe', this)">☕ Café</button>
@@ -338,15 +368,18 @@
       <button class="filter-btn" onclick="filterCategory('feelings', this)">😄 Feelings</button>
       <button class="filter-btn" onclick="filterCategory('evening', this)">🌙 Evening</button>
     </div>
+    </div>
   </div>
 
   <!-- CATEGORY: HOME -->
   <div class="category" data-cat="home">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">🏠</span>
       <span class="category-title">At Their Place</span>
       <span class="category-count">1–14</span>
+      <span class="chevron">▼</span>
     </div>
+    <div class="category-body">
     <div class="sentence-row" data-cat="home"><span class="sent-num">01</span><span class="sent-en">This apartment is so nice.</span><span class="sent-fr">Cet appartement est vraiment sympa.</span></div>
     <div class="sentence-row" data-cat="home"><span class="sent-num">02</span><span class="sent-en">Can I use the bathroom?</span><span class="sent-fr">Je peux utiliser la salle de bain ?</span></div>
     <div class="sentence-row" data-cat="home"><span class="sent-num">03</span><span class="sent-en">Where do I put my bag?</span><span class="sent-fr">Je mets mon sac où ?</span></div>
@@ -361,164 +394,267 @@
     <div class="sentence-row" data-cat="home"><span class="sent-num">12</span><span class="sent-en">Can I connect to the wifi?</span><span class="sent-fr">Je peux me connecter au wifi ?</span></div>
     <div class="sentence-row" data-cat="home"><span class="sent-num">13</span><span class="sent-en">What is the wifi password?</span><span class="sent-fr">C'est quoi le mot de passe wifi ?</span></div>
     <div class="sentence-row" data-cat="home"><span class="sent-num">14</span><span class="sent-en">I need to charge my phone.</span><span class="sent-fr">Je dois charger mon téléphone.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: MORNING -->
   <div class="category" data-cat="morning">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">☀️</span>
       <span class="category-title">Morning Routine</span>
-      <span class="category-count">15–24</span>
+      <span class="category-count">15–54</span>
+      <span class="chevron">▼</span>
     </div>
+    <div class="category-body">
     <div class="sentence-row" data-cat="morning"><span class="sent-num">15</span><span class="sent-en">Good morning! Did you sleep well?</span><span class="sent-fr">Bonjour ! Tu as bien dormi ?</span></div>
     <div class="sentence-row" data-cat="morning"><span class="sent-num">16</span><span class="sent-en">I slept really well, thank you.</span><span class="sent-fr">J'ai très bien dormi, merci.</span></div>
     <div class="sentence-row" data-cat="morning"><span class="sent-num">17</span><span class="sent-en">Can I have a coffee please?</span><span class="sent-fr">Je peux avoir un café s'il te plaît ?</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">18</span><span class="sent-en">What time do you usually wake up?</span><span class="sent-fr">Tu te lèves à quelle heure d'habitude ?</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">19</span><span class="sent-en">I want to shower first.</span><span class="sent-fr">Je veux d'abord prendre une douche.</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">20</span><span class="sent-en">What are we doing today?</span><span class="sent-fr">On fait quoi aujourd'hui ?</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">21</span><span class="sent-en">I need ten more minutes.</span><span class="sent-fr">J'ai besoin de dix minutes de plus.</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">22</span><span class="sent-en">Do you have any plans tomorrow?</span><span class="sent-fr">Vous avez des projets pour demain ?</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">23</span><span class="sent-en">Let's wake up early tomorrow.</span><span class="sent-fr">On se lève tôt demain ?</span></div>
-    <div class="sentence-row" data-cat="morning"><span class="sent-num">24</span><span class="sent-en">I don't want to sleep late.</span><span class="sent-fr">Je ne veux pas dormir tard.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">18</span><span class="sent-en">With or without sugar?</span><span class="sent-fr">Avec ou sans sucre ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">19</span><span class="sent-en">The coffee smells so good.</span><span class="sent-fr">Le café sent vraiment bon.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">20</span><span class="sent-en">The coffee is ready.</span><span class="sent-fr">Le café est prêt.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">21</span><span class="sent-en">What do you want for breakfast?</span><span class="sent-fr">Tu veux quoi pour le petit-déjeuner ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">22</span><span class="sent-en">Is breakfast ready?</span><span class="sent-fr">Le petit-déjeuner est prêt ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">23</span><span class="sent-en">I'll make the toast.</span><span class="sent-fr">Je fais les toasts.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">24</span><span class="sent-en">Do we have any orange juice?</span><span class="sent-fr">On a du jus d'orange ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">25</span><span class="sent-en">I'm not really hungry yet.</span><span class="sent-fr">Je n'ai pas vraiment faim encore.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">26</span><span class="sent-en">Should we go out for breakfast today?</span><span class="sent-fr">On sort prendre le petit-déjeuner aujourd'hui ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">27</span><span class="sent-en">Let me open the window.</span><span class="sent-fr">Je vais ouvrir la fenêtre.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">28</span><span class="sent-en">It's already nine o'clock.</span><span class="sent-fr">Il est déjà neuf heures.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">29</span><span class="sent-en">What time do we need to leave?</span><span class="sent-fr">On doit partir à quelle heure ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">30</span><span class="sent-en">I need to check my messages first.</span><span class="sent-fr">Je dois d'abord regarder mes messages.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">31</span><span class="sent-en">What time do you usually wake up?</span><span class="sent-fr">Tu te lèves à quelle heure d'habitude ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">32</span><span class="sent-en">I usually wake up at seven.</span><span class="sent-fr">Je me lève d'habitude à sept heures.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">33</span><span class="sent-en">I want to shower first.</span><span class="sent-fr">Je veux d'abord prendre une douche.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">34</span><span class="sent-en">What are we doing today?</span><span class="sent-fr">On fait quoi aujourd'hui ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">35</span><span class="sent-en">I need ten more minutes.</span><span class="sent-fr">J'ai besoin de dix minutes de plus.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">36</span><span class="sent-en">Let's make the most of the day.</span><span class="sent-fr">On profite bien de la journée.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">37</span><span class="sent-en">Do you have any plans tomorrow?</span><span class="sent-fr">Vous avez des projets pour demain ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">38</span><span class="sent-en">Let's wake up early tomorrow.</span><span class="sent-fr">On se lève tôt demain ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">39</span><span class="sent-en">I don't want to sleep late.</span><span class="sent-fr">Je ne veux pas dormir tard.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">40</span><span class="sent-en">What's the weather like today?</span><span class="sent-fr">Il fait quel temps aujourd'hui ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">41</span><span class="sent-en">It looks sunny outside.</span><span class="sent-fr">Il y a du soleil dehors.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">42</span><span class="sent-en">It's a bit chilly this morning.</span><span class="sent-fr">Il fait un peu frais ce matin.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">43</span><span class="sent-en">It's cloudy today.</span><span class="sent-fr">Il y a des nuages aujourd'hui.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">44</span><span class="sent-en">Should I bring an umbrella?</span><span class="sent-fr">Je dois prendre un parapluie ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">45</span><span class="sent-en">It's already getting warm.</span><span class="sent-fr">Il commence déjà à faire chaud.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">46</span><span class="sent-en">It's so quiet here in the morning.</span><span class="sent-fr">C'est tellement calme ici le matin.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">47</span><span class="sent-en">I love mornings like this.</span><span class="sent-fr">J'adore les matins comme ça.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">48</span><span class="sent-en">The birds are singing outside.</span><span class="sent-fr">Les oiseaux chantent dehors.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">49</span><span class="sent-en">Did you have a good dream?</span><span class="sent-fr">Tu as fait de beaux rêves ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">50</span><span class="sent-en">I had a strange dream last night.</span><span class="sent-fr">J'ai fait un rêve bizarre cette nuit.</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">51</span><span class="sent-en">Should we go for a walk before breakfast?</span><span class="sent-fr">On se promène avant le petit-déjeuner ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">52</span><span class="sent-en">Are the shops open this early?</span><span class="sent-fr">Les magasins sont ouverts si tôt ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">53</span><span class="sent-en">What time does the market open?</span><span class="sent-fr">Le marché ouvre à quelle heure ?</span></div>
+    <div class="sentence-row" data-cat="morning"><span class="sent-num">54</span><span class="sent-en">I need to call my family today.</span><span class="sent-fr">Je dois appeler ma famille aujourd'hui.</span></div>
+    </div>
   </div>
 
-  <!-- CATEGORY: MOVING AROUND -->
+  <!-- CATEGORY: LUNCH -->
+  <div class="category" data-cat="lunch">
+    <div class="category-header" onclick="toggleSection(this)">
+      <span class="category-icon">🍽️</span>
+      <span class="category-title">Lunchtime Conversation</span>
+      <span class="category-count">25 sentences</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="category-body">
+
+      
+<div class="sentence-row" data-cat="lunch"><span class="sent-num">55</span><span class="sent-en">Are you hungry? It's almost noon.</span><span class="sent-fr">Tu as faim ? Il est presque midi.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">56</span><span class="sent-en">What do you want to eat?</span><span class="sent-fr">Tu veux manger quoi ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">57</span><span class="sent-en">Shall we eat at home or go out?</span><span class="sent-fr">On mange à la maison ou on sort ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">58</span><span class="sent-en">I feel like eating something light.</span><span class="sent-fr">J'ai envie de manger quelque chose de léger.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">59</span><span class="sent-en">I want a salad. What about you?</span><span class="sent-fr">Je veux une salade. Et toi ?</span></div>
+
+      
+<div class="sentence-row" data-cat="lunch"><span class="sent-num">60</span><span class="sent-en">Can you pass me the bread please?</span><span class="sent-fr">Tu peux me passer le pain s'il te plaît ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">61</span><span class="sent-en">This smells really good.</span><span class="sent-fr">Ça sent vraiment bon.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">62</span><span class="sent-en">Can I have a little more?</span><span class="sent-fr">Je peux en avoir un peu plus ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">63</span><span class="sent-en">No thank you, I'm fine.</span><span class="sent-fr">Non merci, ça va.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">64</span><span class="sent-en">I cooked this for the first time.</span><span class="sent-fr">J'ai cuisiné ça pour la première fois.</span></div>
+
+      
+<div class="sentence-row" data-cat="lunch"><span class="sent-num">65</span><span class="sent-en">This is very tasty.</span><span class="sent-fr">C'est très bon.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">66</span><span class="sent-en">What is in this dish?</span><span class="sent-fr">Il y a quoi dans ce plat ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">67</span><span class="sent-en">Is it spicy?</span><span class="sent-fr">C'est épicé ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">68</span><span class="sent-en">I love French food.</span><span class="sent-fr">J'adore la cuisine française.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">69</span><span class="sent-en">Yann, you cook very well.</span><span class="sent-fr">Yann, tu cuisines très bien.</span></div>
+
+      
+<div class="sentence-row" data-cat="lunch"><span class="sent-num">70</span><span class="sent-en">How is your morning going?</span><span class="sent-fr">Ta matinée s'est bien passée ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">71</span><span class="sent-en">I went for a short walk this morning.</span><span class="sent-fr">Je me suis promené un peu ce matin.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">72</span><span class="sent-en">Rouen is even nicer than I thought.</span><span class="sent-fr">Rouen est encore plus belle que je pensais.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">73</span><span class="sent-en">How long have you lived here?</span><span class="sent-fr">Vous habitez ici depuis combien de temps ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">74</span><span class="sent-en">Do you like living in Rouen?</span><span class="sent-fr">Vous aimez vivre à Rouen ?</span></div>
+
+      
+<div class="sentence-row" data-cat="lunch"><span class="sent-num">75</span><span class="sent-en">What shall we do this afternoon?</span><span class="sent-fr">On fait quoi cet après-midi ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">76</span><span class="sent-en">I want to rest a little after eating.</span><span class="sent-fr">Je veux me reposer un peu après manger.</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">77</span><span class="sent-en">Let's go for a walk after lunch.</span><span class="sent-fr">On se promène après le déjeuner ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">78</span><span class="sent-en">Should we have a coffee after?</span><span class="sent-fr">On prend un café après ?</span></div>
+          <div class="sentence-row" data-cat="lunch"><span class="sent-num">79</span><span class="sent-en">That was a perfect lunch. Thank you.</span><span class="sent-fr">C'était un déjeuner parfait. Merci.</span></div>
+
+    </div>
+  </div>
+
+    <!-- CATEGORY: MOVING AROUND -->
   <div class="category" data-cat="moving">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">🚶</span>
       <span class="category-title">Moving Around Rouen</span>
       <span class="category-count">25–38</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">25</span><span class="sent-en">Where is the city centre?</span><span class="sent-fr">Où est le centre-ville ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">26</span><span class="sent-en">How do we go there?</span><span class="sent-fr">On y va comment ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">27</span><span class="sent-en">Let's walk.</span><span class="sent-fr">On y va à pied.</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">28</span><span class="sent-en">Is it far from here?</span><span class="sent-fr">C'est loin d'ici ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">29</span><span class="sent-en">I want to see the cathedral.</span><span class="sent-fr">Je veux voir la cathédrale.</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">30</span><span class="sent-en">Can we stop here for a coffee?</span><span class="sent-fr">On peut s'arrêter ici pour un café ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">31</span><span class="sent-en">I want to take a photo here.</span><span class="sent-fr">Je veux prendre une photo ici.</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">32</span><span class="sent-en">We take the bus or do we walk?</span><span class="sent-fr">On prend le bus ou on y va à pied ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">33</span><span class="sent-en">I will check Google Maps.</span><span class="sent-fr">Je regarde sur Google Maps.</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">34</span><span class="sent-en">How long does it take to get there?</span><span class="sent-fr">Ça prend combien de temps pour y aller ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">35</span><span class="sent-en">Is the train station far?</span><span class="sent-fr">La gare est loin ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">36</span><span class="sent-en">What time does it close?</span><span class="sent-fr">Ça ferme à quelle heure ?</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">37</span><span class="sent-en">I love this neighbourhood.</span><span class="sent-fr">J'adore ce quartier.</span></div>
-    <div class="sentence-row" data-cat="moving"><span class="sent-num">38</span><span class="sent-en">This street is so charming.</span><span class="sent-fr">Cette rue est tellement charmante.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">80</span><span class="sent-en">Where is the city centre?</span><span class="sent-fr">Où est le centre-ville ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">81</span><span class="sent-en">How do we go there?</span><span class="sent-fr">On y va comment ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">82</span><span class="sent-en">Let's walk.</span><span class="sent-fr">On y va à pied.</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">83</span><span class="sent-en">Is it far from here?</span><span class="sent-fr">C'est loin d'ici ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">84</span><span class="sent-en">I want to see the cathedral.</span><span class="sent-fr">Je veux voir la cathédrale.</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">85</span><span class="sent-en">Can we stop here for a coffee?</span><span class="sent-fr">On peut s'arrêter ici pour un café ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">86</span><span class="sent-en">I want to take a photo here.</span><span class="sent-fr">Je veux prendre une photo ici.</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">87</span><span class="sent-en">We take the bus or do we walk?</span><span class="sent-fr">On prend le bus ou on y va à pied ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">88</span><span class="sent-en">I will check Google Maps.</span><span class="sent-fr">Je regarde sur Google Maps.</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">89</span><span class="sent-en">How long does it take to get there?</span><span class="sent-fr">Ça prend combien de temps pour y aller ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">90</span><span class="sent-en">Is the train station far?</span><span class="sent-fr">La gare est loin ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">91</span><span class="sent-en">What time does it close?</span><span class="sent-fr">Ça ferme à quelle heure ?</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">92</span><span class="sent-en">I love this neighbourhood.</span><span class="sent-fr">J'adore ce quartier.</span></div>
+    <div class="sentence-row" data-cat="moving"><span class="sent-num">93</span><span class="sent-en">This street is so charming.</span><span class="sent-fr">Cette rue est tellement charmante.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: MARKET & SHOPPING -->
   <div class="category" data-cat="market">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">🛍️</span>
       <span class="category-title">Market &amp; Shopping</span>
       <span class="category-count">39–50</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">39</span><span class="sent-en">Let's go to the market.</span><span class="sent-fr">On va au marché ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">40</span><span class="sent-en">How much is this?</span><span class="sent-fr">C'est combien ça ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">41</span><span class="sent-en">I will take this one.</span><span class="sent-fr">Je prends celui-ci.</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">42</span><span class="sent-en">Do you have a bag?</span><span class="sent-fr">Vous avez un sac ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">43</span><span class="sent-en">It's too expensive.</span><span class="sent-fr">C'est trop cher.</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">44</span><span class="sent-en">Can I pay by card?</span><span class="sent-fr">Je peux payer par carte ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">45</span><span class="sent-en">Where is the nearest supermarket?</span><span class="sent-fr">Où est le supermarché le plus proche ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">46</span><span class="sent-en">I want to buy some bread.</span><span class="sent-fr">Je veux acheter du pain.</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">47</span><span class="sent-en">I am just looking, thank you.</span><span class="sent-fr">Je regarde seulement, merci.</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">48</span><span class="sent-en">Do you have this in another colour?</span><span class="sent-fr">Vous avez ça dans une autre couleur ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">49</span><span class="sent-en">Can I try this on?</span><span class="sent-fr">Je peux l'essayer ?</span></div>
-    <div class="sentence-row" data-cat="market"><span class="sent-num">50</span><span class="sent-en">I will think about it.</span><span class="sent-fr">Je vais y réfléchir.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="market"><span class="sent-num">94</span><span class="sent-en">Let's go to the market.</span><span class="sent-fr">On va au marché ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">95</span><span class="sent-en">How much is this?</span><span class="sent-fr">C'est combien ça ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">96</span><span class="sent-en">I will take this one.</span><span class="sent-fr">Je prends celui-ci.</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">97</span><span class="sent-en">Do you have a bag?</span><span class="sent-fr">Vous avez un sac ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">98</span><span class="sent-en">It's too expensive.</span><span class="sent-fr">C'est trop cher.</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">99</span><span class="sent-en">Can I pay by card?</span><span class="sent-fr">Je peux payer par carte ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">100</span><span class="sent-en">Where is the nearest supermarket?</span><span class="sent-fr">Où est le supermarché le plus proche ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">101</span><span class="sent-en">I want to buy some bread.</span><span class="sent-fr">Je veux acheter du pain.</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">102</span><span class="sent-en">I am just looking, thank you.</span><span class="sent-fr">Je regarde seulement, merci.</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">103</span><span class="sent-en">Do you have this in another colour?</span><span class="sent-fr">Vous avez ça dans une autre couleur ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">104</span><span class="sent-en">Can I try this on?</span><span class="sent-fr">Je peux l'essayer ?</span></div>
+    <div class="sentence-row" data-cat="market"><span class="sent-num">105</span><span class="sent-en">I will think about it.</span><span class="sent-fr">Je vais y réfléchir.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: CAFÉ & RESTAURANT -->
   <div class="category" data-cat="cafe">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">☕</span>
       <span class="category-title">Café &amp; Restaurant</span>
       <span class="category-count">51–62</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">51</span><span class="sent-en">A table for three please.</span><span class="sent-fr">Une table pour trois s'il vous plaît.</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">52</span><span class="sent-en">I will have the same thing.</span><span class="sent-fr">Je vais prendre la même chose.</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">53</span><span class="sent-en">Can I see the menu?</span><span class="sent-fr">Je peux voir la carte ?</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">54</span><span class="sent-en">What do you recommend?</span><span class="sent-fr">Qu'est-ce que vous recommandez ?</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">55</span><span class="sent-en">No onions please.</span><span class="sent-fr">Sans oignons s'il vous plaît.</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">56</span><span class="sent-en">The bill please.</span><span class="sent-fr">L'addition s'il vous plaît.</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">57</span><span class="sent-en">It was very good.</span><span class="sent-fr">C'était très bon.</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">58</span><span class="sent-en">Can we share this?</span><span class="sent-fr">On peut partager ça ?</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">59</span><span class="sent-en">Is there a table outside?</span><span class="sent-fr">Il y a une table dehors ?</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">60</span><span class="sent-en">This wine is really good.</span><span class="sent-fr">Ce vin est vraiment bon.</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">61</span><span class="sent-en">Cheers! To friendship!</span><span class="sent-fr">Santé ! À l'amitié !</span></div>
-    <div class="sentence-row" data-cat="cafe"><span class="sent-num">62</span><span class="sent-en">I don't eat meat.</span><span class="sent-fr">Je ne mange pas de viande.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">106</span><span class="sent-en">A table for three please.</span><span class="sent-fr">Une table pour trois s'il vous plaît.</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">107</span><span class="sent-en">I will have the same thing.</span><span class="sent-fr">Je vais prendre la même chose.</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">108</span><span class="sent-en">Can I see the menu?</span><span class="sent-fr">Je peux voir la carte ?</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">109</span><span class="sent-en">What do you recommend?</span><span class="sent-fr">Qu'est-ce que vous recommandez ?</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">110</span><span class="sent-en">No onions please.</span><span class="sent-fr">Sans oignons s'il vous plaît.</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">111</span><span class="sent-en">The bill please.</span><span class="sent-fr">L'addition s'il vous plaît.</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">112</span><span class="sent-en">It was very good.</span><span class="sent-fr">C'était très bon.</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">113</span><span class="sent-en">Can we share this?</span><span class="sent-fr">On peut partager ça ?</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">114</span><span class="sent-en">Is there a table outside?</span><span class="sent-fr">Il y a une table dehors ?</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">115</span><span class="sent-en">This wine is really good.</span><span class="sent-fr">Ce vin est vraiment bon.</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">116</span><span class="sent-en">Cheers! To friendship!</span><span class="sent-fr">Santé ! À l'amitié !</span></div>
+    <div class="sentence-row" data-cat="cafe"><span class="sent-num">117</span><span class="sent-en">I don't eat meat.</span><span class="sent-fr">Je ne mange pas de viande.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: WEATHER -->
   <div class="category" data-cat="weather">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">🌤️</span>
       <span class="category-title">Weather &amp; Outside</span>
       <span class="category-count">63–70</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">63</span><span class="sent-en">The weather is so nice today.</span><span class="sent-fr">Il fait très beau aujourd'hui.</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">64</span><span class="sent-en">It's a little cold.</span><span class="sent-fr">Il fait un peu froid.</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">65</span><span class="sent-en">Should I bring a jacket?</span><span class="sent-fr">Je dois prendre une veste ?</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">66</span><span class="sent-en">Is it going to rain?</span><span class="sent-fr">Il va pleuvoir ?</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">67</span><span class="sent-en">The sky is so beautiful.</span><span class="sent-fr">Le ciel est tellement beau.</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">68</span><span class="sent-en">It's very warm today.</span><span class="sent-fr">Il fait très chaud aujourd'hui.</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">69</span><span class="sent-en">The sun is finally out.</span><span class="sent-fr">Le soleil est enfin là.</span></div>
-    <div class="sentence-row" data-cat="weather"><span class="sent-num">70</span><span class="sent-en">It's a perfect day for a walk.</span><span class="sent-fr">C'est une journée parfaite pour se promener.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">118</span><span class="sent-en">The weather is so nice today.</span><span class="sent-fr">Il fait très beau aujourd'hui.</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">119</span><span class="sent-en">It's a little cold.</span><span class="sent-fr">Il fait un peu froid.</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">120</span><span class="sent-en">Should I bring a jacket?</span><span class="sent-fr">Je dois prendre une veste ?</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">121</span><span class="sent-en">Is it going to rain?</span><span class="sent-fr">Il va pleuvoir ?</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">122</span><span class="sent-en">The sky is so beautiful.</span><span class="sent-fr">Le ciel est tellement beau.</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">123</span><span class="sent-en">It's very warm today.</span><span class="sent-fr">Il fait très chaud aujourd'hui.</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">124</span><span class="sent-en">The sun is finally out.</span><span class="sent-fr">Le soleil est enfin là.</span></div>
+    <div class="sentence-row" data-cat="weather"><span class="sent-num">125</span><span class="sent-en">It's a perfect day for a walk.</span><span class="sent-fr">C'est une journée parfaite pour se promener.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: PRACTISING FRENCH WITH YANN -->
   <div class="category" data-cat="french">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">🗣️</span>
       <span class="category-title">Practising French with Yann</span>
       <span class="category-count">71–80</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">71</span><span class="sent-en">Yann, teach me a French word.</span><span class="sent-fr">Yann, apprends-moi un mot français.</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">72</span><span class="sent-en">How do you say this in French?</span><span class="sent-fr">Comment dit-on ça en français ?</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">73</span><span class="sent-en">My French is not very good yet.</span><span class="sent-fr">Mon français n'est pas encore très bon.</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">74</span><span class="sent-en">I am practising every day.</span><span class="sent-fr">Je pratique tous les jours.</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">75</span><span class="sent-en">French is a beautiful language.</span><span class="sent-fr">Le français est une belle langue.</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">76</span><span class="sent-en">Yann, correct me if I make a mistake.</span><span class="sent-fr">Yann, corrige-moi si je fais une erreur.</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">77</span><span class="sent-en">Can you say that again slowly?</span><span class="sent-fr">Tu peux répéter ça lentement ?</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">78</span><span class="sent-en">I don't understand.</span><span class="sent-fr">Je ne comprends pas.</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">79</span><span class="sent-en">What does that mean?</span><span class="sent-fr">Ça veut dire quoi ?</span></div>
-    <div class="sentence-row" data-cat="french"><span class="sent-num">80</span><span class="sent-en">Speak slowly please.</span><span class="sent-fr">Parle lentement s'il te plaît.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="french"><span class="sent-num">126</span><span class="sent-en">Yann, teach me a French word.</span><span class="sent-fr">Yann, apprends-moi un mot français.</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">127</span><span class="sent-en">How do you say this in French?</span><span class="sent-fr">Comment dit-on ça en français ?</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">128</span><span class="sent-en">My French is not very good yet.</span><span class="sent-fr">Mon français n'est pas encore très bon.</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">129</span><span class="sent-en">I am practising every day.</span><span class="sent-fr">Je pratique tous les jours.</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">130</span><span class="sent-en">French is a beautiful language.</span><span class="sent-fr">Le français est une belle langue.</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">131</span><span class="sent-en">Yann, correct me if I make a mistake.</span><span class="sent-fr">Yann, corrige-moi si je fais une erreur.</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">132</span><span class="sent-en">Can you say that again slowly?</span><span class="sent-fr">Tu peux répéter ça lentement ?</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">133</span><span class="sent-en">I don't understand.</span><span class="sent-fr">Je ne comprends pas.</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">134</span><span class="sent-en">What does that mean?</span><span class="sent-fr">Ça veut dire quoi ?</span></div>
+    <div class="sentence-row" data-cat="french"><span class="sent-num">135</span><span class="sent-en">Speak slowly please.</span><span class="sent-fr">Parle lentement s'il te plaît.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: FEELINGS & FRIENDS -->
   <div class="category" data-cat="feelings">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">😄</span>
       <span class="category-title">Feelings &amp; Friend Talk</span>
       <span class="category-count">81–92</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">81</span><span class="sent-en">I am so happy to be here.</span><span class="sent-fr">Je suis tellement contente d'être là.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">82</span><span class="sent-en">I missed you both.</span><span class="sent-fr">Vous m'avez manqué tous les deux.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">83</span><span class="sent-en">Rouen is beautiful.</span><span class="sent-fr">Rouen est très belle.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">84</span><span class="sent-en">Tell me everything about your life here.</span><span class="sent-fr">Raconte-moi tout sur ta vie ici.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">85</span><span class="sent-en">I love your new home.</span><span class="sent-fr">J'adore votre nouveau chez-vous.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">86</span><span class="sent-en">I am a little tired.</span><span class="sent-fr">Je suis un peu fatiguée.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">87</span><span class="sent-en">I feel very relaxed here.</span><span class="sent-fr">Je me sens très détendue ici.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">88</span><span class="sent-en">I am having so much fun.</span><span class="sent-fr">Je m'amuse vraiment beaucoup.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">89</span><span class="sent-en">Time goes so fast when I'm with you.</span><span class="sent-fr">Le temps passe vite avec vous.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">90</span><span class="sent-en">I feel at home here.</span><span class="sent-fr">Je me sens chez moi ici.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">91</span><span class="sent-en">You two are so happy together.</span><span class="sent-fr">Vous deux, vous êtes tellement heureux ensemble.</span></div>
-    <div class="sentence-row" data-cat="feelings"><span class="sent-num">92</span><span class="sent-en">I am so happy for you both.</span><span class="sent-fr">Je suis tellement heureuse pour vous deux.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">136</span><span class="sent-en">I am so happy to be here.</span><span class="sent-fr">Je suis tellement contente d'être là.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">137</span><span class="sent-en">I missed you both.</span><span class="sent-fr">Vous m'avez manqué tous les deux.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">138</span><span class="sent-en">Rouen is beautiful.</span><span class="sent-fr">Rouen est très belle.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">139</span><span class="sent-en">Tell me everything about your life here.</span><span class="sent-fr">Raconte-moi tout sur ta vie ici.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">140</span><span class="sent-en">I love your new home.</span><span class="sent-fr">J'adore votre nouveau chez-vous.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">141</span><span class="sent-en">I am a little tired.</span><span class="sent-fr">Je suis un peu fatiguée.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">142</span><span class="sent-en">I feel very relaxed here.</span><span class="sent-fr">Je me sens très détendue ici.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">143</span><span class="sent-en">I am having so much fun.</span><span class="sent-fr">Je m'amuse vraiment beaucoup.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">144</span><span class="sent-en">Time goes so fast when I'm with you.</span><span class="sent-fr">Le temps passe vite avec vous.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">145</span><span class="sent-en">I feel at home here.</span><span class="sent-fr">Je me sens chez moi ici.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">146</span><span class="sent-en">You two are so happy together.</span><span class="sent-fr">Vous deux, vous êtes tellement heureux ensemble.</span></div>
+    <div class="sentence-row" data-cat="feelings"><span class="sent-num">147</span><span class="sent-en">I am so happy for you both.</span><span class="sent-fr">Je suis tellement heureuse pour vous deux.</span></div>
+    </div>
   </div>
 
   <!-- CATEGORY: EVENING & FAREWELL -->
   <div class="category" data-cat="evening">
-    <div class="category-header">
+    <div class="category-header" onclick="toggleSection(this)">
       <span class="category-icon">🌙</span>
       <span class="category-title">Evening &amp; Farewell</span>
       <span class="category-count">93–100</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">93</span><span class="sent-en">What do you want to watch?</span><span class="sent-fr">Qu'est-ce que vous voulez regarder ?</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">94</span><span class="sent-en">I don't mind, you choose.</span><span class="sent-fr">Ça m'est égal, tu choisis.</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">95</span><span class="sent-en">Let's play a game.</span><span class="sent-fr">On joue à un jeu ?</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">96</span><span class="sent-en">I am going to sleep soon.</span><span class="sent-fr">Je vais dormir bientôt.</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">97</span><span class="sent-en">Goodnight, sleep well!</span><span class="sent-fr">Bonne nuit, dormez bien !</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">98</span><span class="sent-en">This weekend was perfect.</span><span class="sent-fr">Ce week-end était parfait.</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">99</span><span class="sent-en">I don't want to leave.</span><span class="sent-fr">Je ne veux pas partir.</span></div>
-    <div class="sentence-row" data-cat="evening"><span class="sent-num">100</span><span class="sent-en">Thank you for everything.</span><span class="sent-fr">Merci pour tout.</span></div>
+    <div class="category-body">
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">148</span><span class="sent-en">What do you want to watch?</span><span class="sent-fr">Qu'est-ce que vous voulez regarder ?</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">149</span><span class="sent-en">I don't mind, you choose.</span><span class="sent-fr">Ça m'est égal, tu choisis.</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">150</span><span class="sent-en">Let's play a game.</span><span class="sent-fr">On joue à un jeu ?</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">151</span><span class="sent-en">I am going to sleep soon.</span><span class="sent-fr">Je vais dormir bientôt.</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">152</span><span class="sent-en">Goodnight, sleep well!</span><span class="sent-fr">Bonne nuit, dormez bien !</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">153</span><span class="sent-en">This weekend was perfect.</span><span class="sent-fr">Ce week-end était parfait.</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">154</span><span class="sent-en">I don't want to leave.</span><span class="sent-fr">Je ne veux pas partir.</span></div>
+    <div class="sentence-row" data-cat="evening"><span class="sent-num">155</span><span class="sent-en">Thank you for everything.</span><span class="sent-fr">Merci pour tout.</span></div>
+    </div>
   </div>
 
   <!-- TIP BOX -->
@@ -550,6 +686,7 @@
   function applyFilters() {
     const query = document.getElementById('searchInput').value.toLowerCase();
     const rows = document.querySelectorAll('.sentence-row');
+    const accordions = document.querySelectorAll('.accordion');
     const categories = document.querySelectorAll('.category');
 
     rows.forEach(row => {
@@ -558,10 +695,29 @@
       row.classList.toggle('hidden', !(catMatch && textMatch));
     });
 
+    accordions.forEach(acc => {
+      const catMatch = activeCategory === 'all' || acc.dataset.cat === activeCategory;
+      const textMatch = query === '' || acc.textContent.toLowerCase().includes(query);
+      acc.classList.toggle('hidden', !(catMatch && textMatch));
+    });
+
     categories.forEach(cat => {
       const visibleRows = cat.querySelectorAll('.sentence-row:not(.hidden)');
-      cat.classList.toggle('hidden', visibleRows.length === 0);
+      const visibleAccs = cat.querySelectorAll('.accordion:not(.hidden)');
+      cat.classList.toggle('hidden', visibleRows.length === 0 && visibleAccs.length === 0);
     });
+  }
+
+  function toggleSection(header) {
+    const body = header.nextElementSibling;
+    const collapsed = header.classList.toggle('collapsed');
+    body.classList.toggle('collapsed', collapsed);
+  }
+
+  function toggleSubgroup(header) {
+    const body = header.nextElementSibling;
+    const collapsed = header.classList.toggle('collapsed');
+    body.classList.toggle('collapsed', collapsed);
   }
 </script>
 </body>
